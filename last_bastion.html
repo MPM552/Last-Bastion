@@ -335,7 +335,7 @@
 
   .char-options { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
 
-  .char-card {
+  .char-card {color:var(--parchment);font:inherit;
     background: var(--stone); border: 2px solid var(--stone-border);
     border-radius: 8px; padding: 20px; flex: 1; min-width: 180px; max-width: 220px;
     cursor: pointer; transition: border-color 0.2s, transform 0.15s; text-align: center;
@@ -393,6 +393,98 @@
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: var(--stone); }
   ::-webkit-scrollbar-thumb { background: var(--stone-border); border-radius: 4px; }
+
+  .char-frame,.intro-box {max-height:94dvh;overflow:auto}
+  .char-frame {max-width:820px;padding:24px}
+  .choices,.trail {display:flex;gap:8px;margin:12px 0}
+  .order,.rank {font:inherit;color:var(--parchment);background:var(--stone);border:1px solid var(--stone-border);border-radius:6px;cursor:pointer;padding:12px;flex:1;line-height:1.4;font-size:.9rem}
+  .rank {padding:6px 10px;color:var(--teal)}
+  .order b,.commandline {display:block;font:bold 1rem Cinzel,serif;color:var(--gold-bright);margin-bottom:5px}
+  .order:disabled {opacity:.58;cursor:default}
+  .order[aria-pressed=true],.order:enabled:hover,.rank:hover {border-color:var(--gold);background:#392f20}
+  #orders {margin-bottom:18px;background:linear-gradient(110deg,var(--stone-light),var(--stone));border-top:3px solid var(--gold-dim)}
+  .trail span {text-align:center;flex:1;background:#1118;border-radius:4px;padding:7px 0;color:var(--parchment-dim)}
+  .trail .past,.lit {color:var(--teal)}
+  .trail .now {background:var(--gold);color:#17140e;font-weight:bold}
+  .omen {color:#ffba89;margin:10px 0}
+  #legacy,#bonds {font-size:.9rem;line-height:1.55;margin:12px 0 18px;color:var(--parchment-dim)}
+  #legacy {text-align:center}
+  .bond {margin-top:4px}
+  .battle-unit {position:relative;margin-bottom:6px;padding:8px}
+  .bolt,.hit {position:absolute;pointer-events:none;z-index:5;top:40%}
+  .bolt {left:50%;height:8px;width:8px;background:#fff6bb;box-shadow:0 0 14px 4px #f59a35;border-radius:50%}
+  .hit {color:white;font-size:1.25rem;text-shadow:0 2px 3px black}
+  .critical {color:#ffc447;font-size:1.65rem}
+  .battle-side {min-width:0}
+  .battle-frame {height:90dvh}
+  @media(max-width:940px){.main-grid {grid-template-columns:100%} header,.hud,.battle-header,.battle-controls,.troop-slot,.shop-item {flex-wrap:wrap;gap:8px} .choices {flex-direction:column} .trail {gap:2px;font-size:.78rem} .panel,.battle-side,.battle-header {padding:10px} .hud-stat {min-width:64px;padding:5px} .char-card {max-width:none} .battle-title {font-size:1rem} .intro-title {font-size:2rem}}
+  body:has(.battle-overlay.active) {overflow:hidden}
+  .wrapper {max-width:1280px}
+  .main-grid {grid-template-columns:minmax(0,1fr) minmax(365px,36%)}
+  #shopList {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #shopList>div:first-child {grid-column:1/-1;margin:0!important}
+  #shopList .shop-item {display:flex;align-items:center;justify-content:space-between;padding:8px;gap:4px;margin:0;flex-wrap:nowrap}
+  #shopList .shop-name {font-size:.84rem;letter-spacing:0}
+  #shopList .shop-desc {font-size:.73rem;line-height:1.3}
+  #shopList button {padding:5px;min-width:34px;min-height:36px;font-size:.8rem}
+  #shopList button:disabled {opacity:.45}
+  .statline,.roster-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .statline {margin-top:4px}
+  .statline>* {margin-top:0}
+  .roster-actions {flex-direction:column;gap:4px}
+  .roster-actions button {min-height:26px;padding:3px 8px;font-size:.78rem}
+  .troop-slot {padding:8px;gap:10px;margin-bottom:6px}
+  .doctrine {width:100%;text-align:left;font:inherit;background:var(--stone);border:1px solid var(--stone-border);border-radius:4px;color:var(--parchment);margin-top:4px;padding:6px;cursor:pointer}
+  .doctrine:disabled {opacity:.52;cursor:default}
+  .doctrine[aria-pressed=true] {color:#9df3de;border-color:var(--teal);background:#173535}
+  .trail {display:grid;grid-template-columns:repeat(20,1fr)}
+  .battle-frame {width:min(1060px,96vw);max-height:96dvh;height:94dvh}
+  #field {container-type:size;position:relative;isolation:isolate;flex:1;min-height:0;overflow:hidden}
+  .vista {position:absolute;width:100%;height:100%}
+  .fighter {position:absolute;translate:-50% -50%;text-align:center;filter:drop-shadow(0 4px 2px #05051399)}
+  .fighter:hover {z-index:7}
+  .pawn {position:relative;aspect-ratio:1}
+  .pawn:before {content:'';position:absolute;inset:78% 1% 0;border-radius:50%;background:#07081688;border:1px solid #79ffe38c}
+  .foe .pawn:before {border-color:#ff9878ad}
+  .pawn svg {position:absolute;inset:0;width:100%;height:100%}
+  .foe svg {scale:-1 1}
+  .lord svg {filter:drop-shadow(0 0 6px #fb713f)}
+  .vital {height:5px;background:#201a2b;border:1px solid #0b0a18;border-radius:4px;overflow:hidden}
+  .vital i {display:block;height:100%;background:#61e9c8}
+  .foe i {background:#ff805e}
+  .fighter span {position:absolute;left:102%;bottom:0;font:bold clamp(9px,1.35cqw,14px) system-ui;color:#fff;text-shadow:0 1px 3px black}
+  .fallen .pawn {opacity:.28;rotate:75deg;scale:.74}
+  .fallen .vital {opacity:0}
+  .missile {position:absolute;z-index:8;width:16px;height:7px;border-radius:90%;background:white;box-shadow:0 0 9px 3px #64e7ff}
+  .missile.archer {width:25px;height:3px;background:#ffe8ab;box-shadow:0 0 4px #ffd761}
+  .missile:not(.archer,.mage) {background:#ffc771;box-shadow:0 0 10px 4px #ff6338}
+  .hit {white-space:nowrap}
+  .field-label {position:absolute;top:4%;font:bold clamp(11px,1.7cqw,18px) Georgia;letter-spacing:.04em;text-shadow:0 2px 3px #000;color:#a5f5e3;left:12%}
+  #omen {left:auto;right:12%;color:#ffd096}
+  .battle-log-wrap {height:clamp(46px,12dvh,118px);padding:4px 14px}
+  .battle-footer,.battle-header {padding:8px 14px}
+  @media(max-width:1000px){.main-grid{grid-template-columns:100%}.trail{grid-template-columns:repeat(10,1fr)}}
+  @media(max-width:540px){.wrapper{padding:10px}.shop-info{min-width:0}#shopList .shop-item{padding:5px;flex-wrap:wrap}.roster-actions{flex-direction:row}.troop-info{min-width:190px}.fighter span{left:85%}.battle-footer{gap:4px}.battle-footer button{padding:6px;min-height:32px}.hit{font-size:1rem}.field-label{top:1%;left:3%}#omen{top:8%;right:3%}}
+  @media(max-height:500px){.battle-log-wrap{display:none}.battle-footer button{min-height:25px;padding:3px 8px}.battle-header,.battle-footer{padding:3px 10px}}
+
+  #plans {margin-top:12px;border-top:1px solid var(--stone-border);padding-top:12px}
+  .plan-label {font:bold .9rem Cinzel,serif;color:var(--gold-bright);margin-bottom:6px}
+  .plan {display:flex;align-items:center;gap:6px;justify-content:space-between;width:100%;text-align:left;color:var(--parchment);background:var(--stone);border:1px solid var(--stone-border);border-radius:5px;margin:4px 0;padding:8px;font:inherit;font-size:.8rem;cursor:pointer}
+  .plan strong {white-space:nowrap;color:var(--gold-bright)}
+  .plan[aria-pressed=true] {border-color:var(--teal);background:#153434}
+  .plan:hover:enabled {border-color:var(--gold)}
+  .plan:disabled {opacity:.55;cursor:default}
+  .plan-note {color:var(--parchment-dim);font-size:.78rem}
+  .fighter small {color:#73f5ff;display:block;font-size:.9em}
+
+.trail{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.trail span{padding:3px 0}
+.mire{padding:10px;border:1px solid #788c45;border-radius:6px;color:#d8eeb5;background:#232d20;margin-bottom:8px}
+.mire summary{cursor:pointer;font-weight:bold}
+.acid .vista{filter:hue-rotate(105deg) saturate(.85)}
+.acid:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#aaf53a48,transparent 60%,#c1ff3422)}
+.acid #omen,.hit.poison,.log-entry.poison{color:#ccff62}
+.hit.poison{left:0;top:5%}
 </style>
 </head>
 <body>
@@ -411,7 +503,7 @@
 
 <div class="char-overlay" id="charOverlay">
   <div class="char-frame">
-    <div class="char-frame-title">Choose Your Fighter</div>
+    <div class="char-frame-title">Choose Your Commander</div><div class="choices" id="commanders"></div><div id="legacy"></div><div class="char-frame-title">First Recruit</div>
     <div class="char-frame-sub" id="charSubText">A wanderer arrives at your gate. Recruit one.</div>
     <div class="char-options" id="charOptions"></div>
   </div>
@@ -423,15 +515,10 @@
       <div class="battle-title" id="battleWaveTitle">Night Falls — Wave 1</div>
       <div style="font-size:1rem; font-weight:bold; color:var(--parchment-dim);" id="battleRound">Round 1</div>
     </div>
-    <div class="battle-body">
-      <div class="battle-side allies">
-        <div class="battle-side-title">Defenders</div>
-        <div id="battleAllies"></div>
-      </div>
-      <div class="battle-side">
-        <div class="battle-side-title">Attackers</div>
-        <div id="battleEnemies"></div>
-      </div>
+    <div id="field">
+      <div id="scenery"></div><i id="unitVolley" style="position:absolute;left:5%;top:35%"><i class="pawn"></i></i>
+      <div id="forces" class="field-label"></div><div id="omen" class="field-label"></div>
+      <div id="battleAllies"></div><div id="battleEnemies"></div>
     </div>
     <div class="battle-log-wrap" id="battleLogWrap">
       <div id="battleLog"></div>
@@ -450,6 +537,13 @@
   </div>
 </div>
 
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-box">
+    <h2 id="resultTitle"></h2>
+    <div class="result-msg" id="resultMsg"></div>
+    <div id="resultButtons"></div>
+  </div>
+</div>
 <div class="modal-overlay" id="modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:1000;align-items:center;justify-content:center;">
   <div style="background:var(--stone-light);border:3px solid var(--gold);border-radius:8px;padding:24px;max-width:450px;width:95%;max-height:80vh;overflow-y:auto;" id="modalContent"></div>
 </div>
@@ -458,7 +552,7 @@
   <header>
     <div>
       <h1>THE LAST BASTION</h1>
-      <div class="subtitle">Incremental Tower Defense</div>
+      <div class="subtitle">Thirty nights under siege</div>
     </div>
     <div class="hud">
       <div class="hud-stat">
@@ -476,11 +570,11 @@
     </div>
   </header>
 
-  <div class="main-grid">
+  <section class="panel" id="orders"></section><div class="main-grid">
     <div style="display:flex;flex-direction:column;gap:20px;">
       <div class="panel">
         <div class="panel-title">Your Garrison</div>
-        <div id="rosterList">
+        <div id="bonds"></div><div id="rosterList">
           <div class="empty-roster">No defenders yet. Recruit from the Barracks.</div>
         </div>
       </div>
@@ -500,7 +594,8 @@
     <div style="display:flex;flex-direction:column;gap:20px;">
       <div class="panel">
         <div class="panel-title">Barracks & Supplies</div>
-        <div id="shopList"></div>
+        <section id="wounded" hidden style="font-size:.85rem;margin-bottom:10px"></section><div id="shopList"></div>
+        <section id="plans" hidden></section>
         <div class="end-day-wrap">
           <button class="end-day-btn" id="endDayBtn" onclick="endDay()">Rest & Face the Night</button>
         </div>
@@ -518,7 +613,135 @@
 // DEFINITIONS
 // ═══════════════════════════════════════════
 
+const $ = id => document.getElementById(id);
+const legacyKey = 'lastBastion.best.v1';
+let best = 0, persistent = true;
+try { best = Math.min(30, Math.max(0, Number(localStorage.getItem(legacyKey)) || 0)); }
+catch { persistent = false; }
+
+const commanders = [
+  ['Quartermaster','Start with 2 extra gold',0],
+  ['Marshal','Front troops take 1 less damage per hit (minimum 1)',3],
+  ['Falconer','Rear archers and mages gain 15% crit chance',8]
+];
+function chooseCommander(i) {
+  if (best < commanders[i][2]) return;
+  state.commander = i;
+  $('commanders').innerHTML = commanders.map(([name,perk,gate],j) =>
+    `<button class="order" aria-pressed="${i===j}" ${best<gate?'disabled':''} onclick="chooseCommander(${j})"><b>${name}</b>${perk}${best<gate?'<br>Clear night '+gate:''}</button>`).join('');
+  $('legacy').textContent = 'Best night cleared • '+best+'/30   ·   Garrison Lv 2 · Medic   ·   Night 5 '+(best>=5?'✓':'→')+' Starblade'+(persistent?'':' · Session only');
+}
+function recordWin() {
+  if (best >= state.wave) return;
+  best = state.wave;
+  try { localStorage.setItem(legacyKey,String(best)); } catch { persistent=false; }
+  const unlock = {3:'Marshal commander',5:'Starblade in future loot',8:'Falconer commander'}[best];
+  if (unlock) battleLog('Unlocked • '+unlock,'win');
+}
+function bonds(team) {
+  const has = key => team.some(t => t.alive && t.typeKey===key);
+  return [
+    [has('giant') && has('swordsman'),'Shield wall','Giant + Swordsman · front takes 20% less damage'],
+    [has('archer') && has('mage'),'Spellshot',state.wave>10?'Archer + Mage · ranged hits gain +4 damage and pierce armor':'Archer + Mage · ranged hits deal +2 damage'],
+    [has('tiger') && has('swordsman'),'Hunt','Tiger + Swordsman · melee targets the weakest foe']
+  ];
+}
+function moveRow(id) {
+  const t = state.troops.find(t=>t.id===id);
+  t.rear = !t.rear;
+  renderAll();
+}
+function bounty(n) {
+  if(n<=10) return 2+n-(n>=4?1:0);
+  if(n===30) return 0;
+  if(n>=20) return n===20?12:6;
+  return n===15 ? 12 : n<15 ? 8 : 9;
+}
+
+function patrol() {
+  if(state.wave>20)return {type:state.wave%2?'gnat':'husk',bonus:3};
+  if(state.wave<=10) return {type:state.wave<5?'moth':'swampMonster',bonus:4};
+  return {type:state.wave%2?'stalker':'drake',bonus:2};
+}
+
+const plans={
+  filter:['Charcoal filters','Block the first two poison pulses',4],
+  front:['Palisade','Each front troop absorbs 10 damage',4],
+  rear:['Mantlets','Each rear troop absorbs 8 damage',4],
+  volley:['Fire volley','Strike every enemy for 14 before combat',5]
+};
+function prepare(key) {
+  if(state.wave<=10 || state.gameOver || state.continueAction || battleState && !battleState.done) return;
+  const credit=plans[state.plan]?.[2] || 0;
+  const price=plans[key]?.[2] || 0;
+  if(state.gold+credit<price) return;
+  state.gold+=credit-price;
+  state.plan=key;
+  renderAll();
+}
+function renderPlans() {
+  const box=$('plans');
+  box.hidden=state.wave<=10;
+  if(box.hidden)return;
+  const credit=plans[state.plan]?.[2] || 0;
+  box.innerHTML=`<div class="plan-label">Siege supplies · One night only</div>
+    ${Object.entries(plans).filter(([key])=>key!=='filter'||state.wave>20).map(([key,[name,desc,cost]])=>{
+      const on=key===state.plan;
+      return `<button class="plan" aria-pressed="${on}" onclick="prepare(${on?'null':"'"+key+"'"})" ${state.gold+credit<cost?'disabled':''}>
+        <span><b>${name}</b> · ${desc}</span><strong>${on?'Undo +'+cost:cost}g</strong></button>`;
+    }).join('')}
+    <div class="plan-note">${state.wave===30?'Final stand · Unspent gold does not carry over.':'Victory pays '+(bounty(state.wave)+(state.route==='elite'?patrol().bonus:0))+'g. '} Change or refund before battle.</div>`;
+}
+
+function raidWave() {
+  const groups = WAVES[state.wave-1];
+  return state.route==='elite' ? [...groups,{type:patrol().type,count:1}] : groups;
+}
+function renderOrders() {
+  const routes = [
+    state.wave%2 ? ['treasure','Lost cache','Recover 2 gold'] : ['shrine','Wayside shrine','Restore 6 HP to each survivor'],
+    ['merchant','Caravan','Pay 2 gold for random tier II gear'],
+    ['elite','Elite patrol','Fight an extra '+ENEMY_DEFS[patrol().type].name+' for '+patrol().bonus+' extra gold and a 75% chance of tier II gear']
+  ];
+  const warning = {5:'Lich drains 10 HP per hit. Mages halve its healing.',8:'The Lich returns. Mages halve its healing. Skeletons rise after four rounds.',10:'Demon attacks every three rounds. Every second strike hits the entire front for 16. Spread the risk.'};
+  $('orders').innerHTML = `<div class="commandline">${commanders[state.commander][0]} · Night ${state.wave} / 30 · ${state.wave<=10?'The first siege':state.wave<=20?'The eclipse':'The Acid Mire'}</div>
+    <div class="trail">${WAVES.map((w,i)=>'<span class="'+(i+1===state.wave?'now':i<state.wave?'past':'')+'">'+(w.some(g=>ENEMY_DEFS[g.type].isBoss)?'☠ ': '')+(i+1)+'</span>').join('')}</div>
+    ${state.wave>10?'<p class="omen">'+siegeBrief()+'</p>':warning[state.wave]?'<p class="omen">'+warning[state.wave]+'</p>':''}
+    ${state.wave>1 && state.wave!==10 && state.wave!==20 && state.wave<30 && !state.gameOver ? state.route ?
+      '<p>Route chosen · '+routes.find(r=>r[0]===state.route)[1]+'</p>' :
+      '<p>Choose one route before nightfall</p><div class="choices">'+routes.map(([id,title,desc])=>
+        `<button class="order" ${id==='merchant'&&state.gold<2?'disabled':''} onclick="takeRoute('${id}')"><b>${title}</b>${desc}</button>`).join('')+'</div>':''}`;
+  $('bonds').innerHTML = '<p>Front draws attacks. Rear ranged troops deal +1 damage behind a front line and prioritize fliers. Bonuses require living partners.</p>'+
+    (state.wave>10?'<p class="lit">With a front line, rear archers and mages lose at most 40% of max HP in their first damaging round. They target Nightblades after fliers. Tigers strike by round 2.</p>':'')+formationOrders();
+  if(state.wave>20)$('bonds').insertAdjacentHTML('afterbegin',
+    '<details class="mire"><summary>Acid Mire · New troop abilities</summary>Medics protect their patient from the next poison pulse. Mages fracture a target for +1 damage per hit, stacking up to +3. Archers deal +5 against fliers. Tigers deal +10 below one-third health. Swordsmen gain +4 damage on pulse rounds. Giants block attacks, but cannot absorb poison.</details>');
+  const options=bonds(state.troops);
+  const choose = state.wave>10 && options.some(([on])=>on) && !options[state.focus]?.[0];
+  const pending = state.wave>1 && state.wave!==10 && state.wave!==20 && state.wave<30 && !state.route;
+  $('endDayBtn').disabled = state.gameOver || pending || choose;
+  $('endDayBtn').textContent = pending?'Choose a route above':choose?'Choose a bond':'Face the Night';
+}
+function awardGear() {
+  const pool = availableGear().filter(k=>EQUIPMENT_DEFS[k].tier===2);
+  const typeKey = pool[rand(0,pool.length-1)];
+  const {icon,name} = EQUIPMENT_DEFS[typeKey];
+  state.equipment.push({id:state.nextEquipId++,typeKey,icon,name});
+  log('Recovered '+icon+' '+name,'win');
+}
+function availableGear() {
+  return Object.keys(EQUIPMENT_DEFS).filter(k=>k!=='starblade'||best>=5);
+}
+function takeRoute(id) {
+  if (state.route || state.wave<=1 || state.wave===10 || state.wave===20 || state.wave>=30 || (id==='merchant' && state.gold<2)) return;
+  state.route = id;
+  if (id==='treasure') state.gold+=2;
+  if (id==='shrine') state.troops.forEach(t=>t.hp=Math.min(t.maxHp,t.hp+6));
+  if (id==='merchant') { state.gold-=2; awardGear(); }
+  renderAll();
+}
+
 const TROOP_DEFS = {
+  medic: { name:'Medic', icon:'⚕️', cost:5, maxHp:22, hpMin:3, hpMax:5, turnsTilAtk:3, critChance:0, desc:'Heals the most wounded ally on attack.', color:'#67daca' },
   swordsman: { name:'Swordsman', icon:'⚔️', cost:2, maxHp:20, hpMin:6,  hpMax:10, turnsTilAtk:2, critChance:0,    desc:'Reliable frontline fighter.', color:'#4ac8d8' },
   archer:    { name:'Archer',    icon:'🏹', cost:3, maxHp:15, hpMin:3,  hpMax:8, turnsTilAtk:3, critChance:0,    airCapable:true, desc:'Can target Moths.', color:'#4ac8d8' },
   mage:      { name:'Mage',      icon:'🔮', cost:5, maxHp:10, hpMin:4,  hpMax:16, turnsTilAtk:3, critChance:0,    airCapable:true, desc:'High variance dmg; targets Moths.', color:'#66cc55' },
@@ -529,21 +752,23 @@ const TROOP_DEFS = {
 const ENEMY_DEFS = {
   goblin:       { name:'Goblin',        icon:'👺', maxHp:9,  hpMin:1,  hpMax:4,   turnsTilAtk:1, critChance:0.25, airOnly:false, lifesteal:0 },
   moth:         { name:'Moth',          icon:'🦋', maxHp:13,  hpMin:1,  hpMax:2,   turnsTilAtk:3, critChance:0,    airOnly:true,  lifesteal:0 },
-  lich:         { name:'Lich',          icon:'💀', maxHp:100, hpMin:10, hpMax:15,  turnsTilAtk:2, critChance:0,    airOnly:false, lifesteal:10, isBoss:true },
+  lich:         { name:'Lich',          icon:'💀', maxHp:120, hpMin:10, hpMax:15,  turnsTilAtk:2, critChance:0,    airOnly:false, lifesteal:10, isBoss:true },
   swampMonster: { name:'Swamp Monster', icon:'🐢', maxHp:40,  hpMin:14, hpMax:20,  turnsTilAtk:5, critChance:0,    airOnly:false, lifesteal:0 },
   skeleton:     { name:'Skeleton',      icon:'🦴', maxHp:13,  hpMin:1,  hpMax:2,   turnsTilAtk:2, critChance:0,    airOnly:false, lifesteal:0 },
-  demon:        { name:'Demon',         icon:'👹', maxHp:200, hpMin:15, hpMax:50,  turnsTilAtk:3, critChance:0.1,  airOnly:false, lifesteal:0, isBoss:true },
+  demon:        { name:'Demon',         icon:'👹', maxHp:290, hpMin:15, hpMax:50,  turnsTilAtk:3, critChance:0.1,  airOnly:false, lifesteal:0, isBoss:true },
 };
 
 const TROOP_UPGRADES = {
+  medic:{maxHp:32,hpMin:5,hpMax:8,reqGarrisonLevel:3},
   swordsman: { maxHp: 25, hpMin: 11, hpMax: 15, reqGarrisonLevel: 2 },
   archer:    { maxHp: 15, hpMin: 8,  hpMax: 12, reqGarrisonLevel: 2 },
   mage:      { maxHp: 16, hpMin: 8,  hpMax: 20, reqGarrisonLevel: 3 },
   giant:     { maxHp: 70, hpMin: 10, hpMax: 14, reqGarrisonLevel: 3 },
-  tiger:     { maxHp: 60, hpMin: 0,  hpMax: 0, critChance: 0.75, reqGarrisonLevel: 3 },
+  tiger:     { maxHp: 60, hpMin: 12, hpMax: 16, critChance: 0.75, reqGarrisonLevel: 3 },
 };
 
 const EQUIPMENT_DEFS = {
+  starblade:{name:'Starblade',icon:'🌠',tier:2,dmgMult:1.4,tta:-1},
   quickBoots:     { name: 'Quick Boots', icon: '👢', tier: 1, tta: -1 },
   leatherArmor:   { name: 'Leather Armor', icon: '🛡️', tier: 1, hpMult: 1.25 },
   sharpenedSteel: { name: 'Sharpened Steel', icon: '⚔️', tier: 1, dmgMult: 1.25 },
@@ -574,9 +799,114 @@ let battleSpeed = 1;
 let battleTimer = null;
 let battleSkipped = false;
 
+const reinforcements = {
+  stalker:['Nightblade','🗡️',45,7,11,2],
+  bulwark:['Ironhide','🛡️',92,11,17,3],
+  drake:['Ash Drake','🐉',58,7,12,3],
+  regent:['Hollow Regent','👑',350,19,28,3],
+  sovereign:['Eclipse King','🌑',520,24,36,3]
+};
+for (const [key,[name,icon,maxHp,hpMin,hpMax,turnsTilAtk]] of Object.entries(reinforcements)) {
+  ENEMY_DEFS[key]={name,icon,maxHp,hpMin,hpMax,turnsTilAtk,airOnly:key==='drake',
+    critChance:0,isBoss:['regent','sovereign'].includes(key)};
+}
+
+const siege = [
+  ['Broken watch',{stalker:2,swampMonster:2,skeleton:2}],
+  ['Iron march',{bulwark:2,swampMonster:2,stalker:1}],
+  ['Burning sky',{drake:3,bulwark:1,skeleton:2}],
+  ['The ambush',{stalker:3,bulwark:2,drake:1}],
+  ['The hollow court',{regent:1,stalker:1,bulwark:1}],
+  ['Ashfall',{drake:4,stalker:2,swampMonster:1}],
+  ['The dead return',{lich:1,skeleton:3,bulwark:2,stalker:2}],
+  ['The furnace',{demon:1,drake:2,stalker:1}],
+  ['The vanguard',{regent:1,drake:2,bulwark:1,stalker:1}],
+  ['Total eclipse',{sovereign:1,stalker:2,drake:2}]
+];
+const fogUnits={
+  husk:['Mire Husk','🌱',125,1,3,3],
+  gnat:['Glasswing','🪰',94,1,2,2],
+  toad:['Bog Toad','🐸',185,2,4,4],
+  bloom:['Mother Bloom','🌺',480,2,5,4],
+  root:['The Pale Root','🪵',750,3,6,4]
+};
+for(const [key,[name,icon,maxHp,hpMin,hpMax,turnsTilAtk]] of Object.entries(fogUnits)){
+  ENEMY_DEFS[key]={name,icon,maxHp,hpMin,hpMax,turnsTilAtk,critChance:0,
+    airOnly:key==='gnat',isBoss:key==='bloom'||key==='root',poisonImmune:true};
+}
+const fogWaves=[
+  ['The first breath',{husk:3}],
+  ['Glass in the reeds',{gnat:2,husk:2}],
+  ['The flooded road',{toad:2,husk:1}],
+  ['A green dusk',{gnat:3,husk:2}],
+  ['The nursery',{bloom:1,gnat:2}],
+  ['Under the canopy',{toad:2,husk:2,gnat:1}],
+  ['Hollow wings',{gnat:4,toad:1,husk:2}],
+  ['A forest without wind',{toad:3,husk:3}],
+  ['Second flowering',{bloom:1,gnat:3,husk:2}],
+  ['The heart of the mire',{root:1,toad:1,gnat:2}]
+];
+siege.push(...fogWaves);
+
+function acidDamage(){return state.wave<27?1:2}
+function poisonPulse(b) {
+  b.poisoned=[];
+  if(state.wave<21 || b.round%3 || !b.enemies.some(living))return;
+  if(state.plan==='filter' && b.round<=6){
+    battleLog('Charcoal filters catch the acid mist.','heal');
+    return;
+  }
+  for(const t of b.allies.filter(living)){
+    if(t.antidote){t.antidote=false;continue;}
+    t.battleHp=Math.max(0,t.battleHp-acidDamage());
+    t.alive=t.battleHp>0;
+    b.poisoned.push(t.id);
+  }
+  battleLog('Acid mist · −'+acidDamage()+' HP to '+b.poisoned.length+' defenders. Enemies are immune.','poison');
+}
+function mireAttack(t,target,damage,b){
+  if(t.typeKey==='mage')target.fracture=Math.min(3,(target.fracture||0)+1);
+  if(t.typeKey==='archer' && target.airOnly)damage+=5;
+  if(t.typeKey==='tiger' && target.hp<=target.maxHp/3)damage+=10;
+  if(t.typeKey==='swordsman' && b.round%3===0)damage+=4;
+  return damage+(target.fracture||0);
+}
+
+for (const [,groups] of siege) WAVES.push(Object.entries(groups).map(([type,count])=>({type,count})));
+
+const tactics = {
+  stalker:'Nightblades strike the rear first.',
+  bulwark:'Ironhides block 5 physical damage. Mages and Spellshot bypass armor.',
+  drake:'Drakes fly. Bring archers or mages.',
+  regent:'The Regent strikes the whole rear for 10 every sixth round. An empty rear exposes the front.',
+  sovereign:'Every sixth round the King deals 14 to the larger row. Ties hit the front.',
+  lich:'Mages halve Lich healing.',
+  demon:'Inferno hits the front for 16 every sixth round.',
+  skeleton:'Skeletons rise after four rounds.'
+};
+function siegeBrief() {
+  const [title,groups]=siege[state.wave-11];
+  if(state.wave>20)return '<strong>'+title+'</strong> · Acidic air drains '+acidDamage()+' HP from every defender at the end of every third round. All mire enemies are immune.';
+  return '<strong>'+title+'</strong> · '+Object.keys(groups).map(k=>tactics[k]).filter(Boolean).join(' ');
+}
+function formationOrders() {
+  const list=bonds(state.troops);
+  if(state.wave<=10) return list.map(([on,name,desc])=>
+    `<div class="bond ${on?'lit':''}">${on?'◆':'◇'} <strong>${name}</strong> · ${desc}</div>`).join('');
+  return '<p class="omen">Siege orders · Choose one bond for tonight. Both partners must survive to keep it active.</p>'+
+    list.map(([on,name,desc],i)=>
+      `<button class="doctrine" aria-pressed="${state.focus===i && on}" ${on?'':'disabled'} onclick="state.focus=${i};renderOrders()">${on && state.focus===i?'◆':'◇'} <b>${name}</b> · ${desc}</button>`).join('');
+}
+function activeBonds(team) {
+  return bonds(team).map(([on],i)=>on && (state.wave<=10 || i===state.focus));
+}
+function expansion() {
+  return [[4,1],[4,1],[9,11],[14,16]][state.garrisonLevel-1];
+}
+
 function newGame() {
   state = {
-    gold: 10,
+    gold: 10, commander: 0, route: null,
     wave: 1,
     day: 1,
     troops: [],
@@ -589,6 +919,9 @@ function newGame() {
     nextEquipId: 1,
     continueAction: null // Single source of truth for post-combat routing
   };
+  clearTimeout(battleTimer);
+  battleState=null;
+  chooseCommander(0);
   battleSpeed = 1;
   clearLog();
   renderAll();
@@ -602,6 +935,7 @@ function makeTroop(typeKey) {
     typeKey,
     name: def.name,
     icon: def.icon,
+    rear: !!def.airCapable || typeKey==="medic",
     level: 1,
     cost: def.cost,
     maxHp: def.maxHp,
@@ -644,7 +978,7 @@ function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + m
 // CHARACTER SELECTION
 // ═══════════════════════════════════════════
 function generateCharChoices() {
-  const keys = Object.keys(TROOP_DEFS);
+  const keys = Object.keys(TROOP_DEFS).filter(k=>k!=='medic');
   const budget = keys.filter(k => TROOP_DEFS[k].cost <= 3);
   const expensive = keys.filter(k => TROOP_DEFS[k].cost > 3);
 
@@ -681,7 +1015,7 @@ function showCharacterSelect(isFirst) {
 
   choices.forEach(key => {
     const def = TROOP_DEFS[key];
-    const card = document.createElement('div');
+    const card = document.createElement('button');
     card.className = 'char-card';
     const lvLabel = '<span class="level-badge lv1" style="border-color:' + def.color + ';color:' + def.color + ';">Lv 1</span>';
 
@@ -692,7 +1026,7 @@ function showCharacterSelect(isFirst) {
         HP: ${def.maxHp}<br>
         DMG: ${def.hpMin}–${def.hpMax}<br>
         Attack every ${def.turnsTilAtk} turn${def.turnsTilAtk > 1 ? 's' : ''}
-        ${def.critChance ? `<br>25% crit` : ''}
+        ${def.critChance ? `<br>${def.critChance*100}% crit` : ''}
         ${def.airCapable ? `<br>Targets air` : ''}
       </div>
       <div class="char-cost">${isFirst ? 'Free' : def.cost + ' Gold'}</div>
@@ -701,6 +1035,7 @@ function showCharacterSelect(isFirst) {
       if (!isFirst && state.gold < def.cost) return;
       if (!isFirst && state.troops.filter(t => t.hp > 0).length >= state.maxTroops) return;
       if (!isFirst) state.gold -= def.cost;
+      else if (state.commander===0) state.gold+=2;
       state.troops.push(makeTroop(key));
       overlay.classList.remove('active');
       renderAll();
@@ -717,7 +1052,29 @@ function showCharacterSelect(isFirst) {
 // ═══════════════════════════════════════════
 // SHOP
 // ═══════════════════════════════════════════
+function rescueCost(t) { return t.cost+(t.level===2?2:0); }
+function rescue(id) {
+  const t=state.wounded?.find(u=>u.id===id);
+  if(!t || state.gold<rescueCost(t) || state.troops.length>=state.maxTroops || state.gameOver) return;
+  state.gold-=rescueCost(t);
+  t.hp=t.maxHp;
+  t.armorDebt=0;
+  t.alive=true;
+  state.troops.push(t);
+  state.wounded=[];
+  log(t.name+' recovered with equipment for '+rescueCost(t)+'g.','heal');
+  renderAll();
+}
+
 function renderShop() {
+  const infirmary=$('wounded');
+  infirmary.hidden=!state.wounded?.length;
+  if(!infirmary.hidden){
+    infirmary.innerHTML='<b>Field hospital</b> · Recover one casualty at full HP with level and gear intact before the next battle.'+
+      state.wounded.map(t=>`<button class="plan" onclick="rescue(${t.id})" ${state.gold<rescueCost(t)||state.troops.length>=state.maxTroops?'disabled':''}>
+      <span>${t.icon} ${t.name} · Lv ${t.level} ${Object.values(t.equipmentData||{}).map(k=>EQUIPMENT_DEFS[k].icon).join('')}</span>
+      <strong>${state.troops.length>=state.maxTroops?'Full':rescueCost(t)+'g'}</strong></button>`).join('');
+  }
   const list = document.getElementById('shopList');
   const aliveTroops = state.troops.filter(t => t.hp > 0).length;
   const atCap = aliveTroops >= state.maxTroops;
@@ -726,33 +1083,21 @@ function renderShop() {
     Garrison Capacity: ${aliveTroops} / ${state.maxTroops}${atCap ? ' (FULL)' : ''}
   </div>`;
 
-  const canUpgradeGarrison = state.gold >= 4 && state.garrisonLevel < 3;
-  const expansionDiv = document.createElement('div');
-  expansionDiv.className = 'shop-item' + (canUpgradeGarrison ? '' : ' disabled');
-  const expansionText = state.garrisonLevel >= 3 ? 'Garrison Maxed (Lv3)' : `Garrison Expansion <span style="font-size:0.75rem;font-weight:bold;color:var(--purple);border:2px solid var(--purple);border-radius:4px;padding:2px 8px;margin-left:8px;">Lv${state.garrisonLevel}</span>`;
-  expansionDiv.innerHTML = `
-    <div class="shop-icon">⬆️</div>
-    <div class="shop-info">
-      <div class="shop-name">${expansionText}</div>
-      <div class="shop-desc">${state.garrisonLevel >= 3 ? 'Maximum capacity reached.' : `Increase max team size to ${state.maxTroops + 1}.`}</div>
-    </div>
-    <button class="buy-btn" ${canUpgradeGarrison ? '' : 'disabled'} onclick="buyGarrisonUpgrade()">4g</button>
-  `;
-  list.appendChild(expansionDiv);
-
-  const canHeal = state.gold >= 3 && state.troops.some(t => t.hp > 0 && t.hp < t.maxHp);
-  const healDiv = document.createElement('div');
-  healDiv.className = 'shop-item' + (canHeal ? '' : ' disabled');
-  healDiv.innerHTML = `
-    <div class="shop-icon">🏥</div>
-    <div class="shop-info">
-      <div class="shop-name">Field Medic <span style="font-size:0.75rem;font-weight:bold;color:var(--teal);border:2px solid var(--teal);border-radius:4px;padding:2px 8px;margin-left:8px;">Supply</span></div>
-      <div class="shop-desc">Heal all living troops to half their max HP.</div>
-    </div>
-    <button class="buy-btn" ${canHeal ? '' : 'disabled'} onclick="buyHeal()">3g</button>
-  `;
-  list.appendChild(healDiv);
-
+  const [cost,gate]=expansion() || [];
+  function supply(title,description,price,enabled,action) {
+    const card=document.createElement('div');
+    card.className='shop-item';
+    card.innerHTML='<div class="shop-info"><div class="shop-name">'+title+'</div><div class="shop-desc">'+description+'</div></div>';
+    const button=document.createElement('button');
+    button.className='buy-btn';
+    button.disabled=!enabled;
+    button.textContent=price?price+'g':'Max';
+    button.onclick=action;
+    card.append(button);
+    list.append(card);
+  }
+  supply('Expand · Lv '+state.garrisonLevel,!cost?'Maximum capacity':state.wave<gate?'Opens night '+gate:'Room for '+(state.maxTroops+1)+' troops',cost,
+    state.wave>=gate && state.gold>=cost,buyGarrisonUpgrade);
   const items = [
     { key:'swordsman', cost:2 },
     { key:'archer',    cost:3 },
@@ -761,40 +1106,15 @@ function renderShop() {
     { key:'tiger',     cost:6 },
   ];
 
-  items.forEach(item => {
-    const def = TROOP_DEFS[item.key];
-    const canAfford = state.gold >= item.cost && !atCap;
-    const div = document.createElement('div');
-    div.className = 'shop-item' + (canAfford ? '' : ' disabled');
-    const colorBadge = '<span class="level-badge lv1" style="border-color:' + def.color + ';color:' + def.color + ';">Lv1</span>';
-    const dmgStr = `${def.hpMin}–${def.hpMax} dmg`;
-    const desc = `${def.maxHp} HP · ${dmgStr} · Atk every ${def.turnsTilAtk}t${def.airCapable ? ' · Air' : ''}`;
-    div.innerHTML = `
-      <div class="shop-icon">${def.icon}</div>
-      <div class="shop-info">
-        <div class="shop-name">Recruit ${def.name} ${colorBadge}</div>
-        <div class="shop-desc">${desc}</div>
-      </div>
-      <button class="buy-btn" ${canAfford ? '' : 'disabled'} onclick="buyTroop('${item.key}')">${item.cost}g</button>
-    `;
-    list.appendChild(div);
-  });
-}
-
-function buyHeal() {
-  if (state.gold < 3) return;
-  const healable = state.troops.filter(t => t.hp > 0 && t.hp < t.maxHp);
-  if (!healable.length) return;
-  state.gold -= 3;
-  healable.forEach(t => { 
-    const halfHp = Math.floor(t.maxHp / 2);
-    t.hp = Math.min(t.hp + halfHp, t.maxHp);
-  });
-  log(`Medic tended the wounded — all troops healed by 50% of max HP.`, 'heal');
-  renderAll();
+  if (state.garrisonLevel>=2) items.push({key:'medic',cost:5});
+  for (const {key,cost} of items) {
+    const d=TROOP_DEFS[key];
+    supply(d.icon+' '+d.name, d.maxHp+' HP · '+d.hpMin+'–'+d.hpMax+' / '+d.turnsTilAtk+'t'+(d.airCapable?' · Air':key==='medic'?' · Heal 5':''),cost,!atCap && state.gold>=cost,()=>buyTroop(key));
+  }
 }
 
 function buyTroop(key) {
+  if(key==='medic' && state.garrisonLevel<2)return;
   const def = TROOP_DEFS[key];
   if (state.gold < def.cost) return;
   if (state.troops.filter(t => t.hp > 0).length >= state.maxTroops) return;
@@ -805,9 +1125,9 @@ function buyTroop(key) {
 }
 
 function buyGarrisonUpgrade() {
-  if (state.gold < 4) return;
-  if (state.garrisonLevel >= 3) return;
-  state.gold -= 4;
+  const [cost,gate]=expansion() || [];
+  if (!cost || state.wave<gate || state.gold<cost) return;
+  state.gold -= cost;
   state.maxTroops += 1;
   state.garrisonLevel += 1;
   log(`Garrison expanded to ${state.maxTroops} defenders! (Garrison Lv${state.garrisonLevel})`, 'info');
@@ -822,15 +1142,9 @@ function upgradeTroop(id) {
   state.gold -= upgradeCost;
   troop.level = 2;
   
-  const upgrade = TROOP_UPGRADES[troop.typeKey];
-  if (upgrade) {
-    if (upgrade.maxHp !== undefined) troop.maxHp = upgrade.maxHp;
-    if (upgrade.hpMin !== undefined) troop.hpMin = upgrade.hpMin;
-    if (upgrade.hpMax !== undefined) troop.hpMax = upgrade.hpMax;
-    if (upgrade.critChance !== undefined) troop.critChance = upgrade.critChance;
-    troop.hp = troop.maxHp;
-  }
-  
+  rebuildStats(troop);
+  troop.armorDebt=0;
+  troop.hp=troop.maxHp;
   log(`${troop.name} promoted to Level 2!`, 'info');
   renderAll();
 }
@@ -880,15 +1194,15 @@ function renderRoster() {
     
     let equipmentSlotsHtml = '';
     if (alive) {
-      equipmentSlotsHtml = '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">';
+      equipmentSlotsHtml = '<div style="display:flex;gap:4px;margin-left:auto;">';
       t.equipment.forEach((eqId, slotIdx) => {
         if (eqId !== null) {
           if (t.equipmentData === undefined) t.equipmentData = {};
           const typeKey = t.equipmentData[slotIdx];
           const eqName = EQUIPMENT_DEFS[typeKey] ? EQUIPMENT_DEFS[typeKey].name : 'Unknown';
-          equipmentSlotsHtml += `<button class="buy-btn" style="padding:6px 12px;font-size:0.85rem;flex:1;min-width:100px;" onclick="unequipItem(${t.id}, ${slotIdx})">${EQUIPMENT_DEFS[typeKey].icon} ${eqName}</button>`;
+          equipmentSlotsHtml += `<button class="buy-btn" title="Unequip ${eqName}" aria-label="Unequip ${eqName}" style="padding:0;min-height:32px;width:32px;font-size:1rem;" onclick="unequipItem(${t.id}, ${slotIdx})">${EQUIPMENT_DEFS[typeKey].icon}</button>`;
         } else {
-          equipmentSlotsHtml += `<div style="width:36px;height:36px;border:2px dashed var(--stone-border);border-radius:6px;background:rgba(0,0,0,0.2);"></div>`;
+          equipmentSlotsHtml += `<div style="width:32px;height:32px;border:2px dashed var(--stone-border);border-radius:6px;background:rgba(0,0,0,0.2);"></div>`;
         }
       });
       equipmentSlotsHtml += '</div>';
@@ -901,11 +1215,12 @@ function renderRoster() {
         <div class="hp-bar-wrap">
           <div class="hp-bar" style="width:${pct}%;background:${barColor};"></div>
         </div>
-        <div class="troop-stats">${t.hp}/${t.maxHp} HP · ${t.hpMin}–${t.hpMax} dmg</div>
+        <div class="statline"><div class="troop-stats">${t.hp}/${t.maxHp} HP · ${t.hpMin}–${t.hpMax} dmg</div>
         <div class="attack-pip-row">${pips.join('')}</div>
-        ${equipmentSlotsHtml}
+        ${equipmentSlotsHtml}</div>
       </div>
-      <div style="display:flex;gap:8px;flex-direction:column;align-items:center;flex-shrink:0;">
+      <div class="roster-actions">
+        <button class="rank" onclick="moveRow(${t.id})" title="Switch rows">${t.rear?'Rear':'Front'} ⇄</button>
         ${upgradeBtn}
         ${(alive && aliveTroopCount > 1) ? `<button class="remove-troop" onclick="removeTroop(${t.id})" title="Dismiss Unit">✕ Dismiss</button>` : ''}
       </div>
@@ -945,9 +1260,9 @@ function renderWavePreview() {
     return;
   }
   const isBossWave = WAVES[state.wave-1].some(g => ENEMY_DEFS[g.type].isBoss);
-  title.textContent = `Wave ${state.wave} of ${WAVES.length}${isBossWave ? ' [MINIBOSS]' : ''}`;
+  title.textContent = `Wave ${state.wave} of ${WAVES.length}${isBossWave ? ' [BOSS]' : ''}`;
   if (isBossWave) title.style.color = 'var(--purple)'; else title.style.color = 'var(--gold-bright)';
-  const wave = WAVES[state.wave - 1];
+  const wave = raidWave();
   preview.innerHTML = wave.map(g => {
     const def = ENEMY_DEFS[g.type];
     const bossStyle = def.isBoss
@@ -967,15 +1282,16 @@ function renderAll() {
   renderRoster();
   renderEquipmentInventory();
   renderShop();
+  renderPlans();
   renderWavePreview();
-  document.getElementById('endDayBtn').disabled = !!state.gameOver;
+  renderOrders();
 }
 
 // ═══════════════════════════════════════════
 // END DAY / BATTLE
 // ═══════════════════════════════════════════
 function endDay() {
-  if (state.gameOver) return;
+  if ($('endDayBtn').disabled || state.gameOver) return;
   if (state.wave > WAVES.length) {
     showFinalVictory(); return;
   }
@@ -992,11 +1308,11 @@ function endDay() {
 // BATTLE ENGINE
 // ═══════════════════════════════════════════
 function startBattle() {
-  const waveIndex = state.wave - 1;
-  const waveDef = WAVES[waveIndex];
-
+  state.wounded=[];
+  const waveDef = raidWave();
   const allies = state.troops.filter(t => t.hp > 0).map(t => ({
-    ...t, atkTimer: 0, alive: true, battleHp: t.hp,
+    ...t, atkTimer: state.wave>10 && t.typeKey==='tiger'?Math.max(0,t.turnsTilAtk-2):0, alive: true, battleHp: t.hp,
+    barrier:state.plan==='front' && !t.rear ? 10 : state.plan==='rear' && t.rear ? 8 : 0,
   }));
 
   const enemies = [];
@@ -1010,11 +1326,12 @@ function startBattle() {
   };
 
   battleSkipped = false;
+  $('battleRound').textContent='Round 0';
   renderBattleFrame();
   document.getElementById('battleOverlay').classList.add('active');
   const isBossWave = WAVES[state.wave-1].some(g => ENEMY_DEFS[g.type].isBoss);
   document.getElementById('battleWaveTitle').textContent = isBossWave
-    ? `Night Falls — Wave ${state.wave} [MINIBOSS]`
+    ? `Night Falls — Wave ${state.wave} [BOSS]`
     : `Night Falls — Wave ${state.wave}`;
 
   setSpeed(1);
@@ -1030,126 +1347,285 @@ function scheduleTick() {
 
 function battleTick() {
   if (!battleState || battleState.done || battleSkipped) return;
-  battleState.round++;
-  const { allies, enemies } = battleState;
+  advanceRound();
+  if (battleState.done) {
+    battleTimer = setTimeout(()=>resolveBattle(battleState.won),800/battleSpeed);
+  } else scheduleTick();
+}
 
-  document.getElementById('battleRound').textContent = `Round ${battleState.round}`;
+function skipBattle() {
+  if (!battleState || battleState.done) return;
+  clearTimeout(battleTimer);
+  battleSkipped = true;
+  while (!battleState.done) advanceRound();
+  renderRound();
+  resolveBattle(battleState.won);
+}
 
-  const aliveAllies = allies.filter(a => a.alive);
-  const aliveEnemies = enemies.filter(e => e.alive);
+// Each piece uses a 48-unit canvas and faces the opposing army.
+function figure(k) {
+  const ink='#151424', steel='#c7e3ea', brass='#ffc86b', bone='#eee2be';
+  const palettes={
+    swordsman:['#408ec4',steel],archer:['#468a61','#b5e976'],mage:['#7054b4','#8df9ff'],
+    husk:['#638840','#dcff88'],gnat:['#508966','#c3f44c'],toad:['#729534','#ebc970'],bloom:['#992d64','#fa9bca'],root:['#654225','#d6fe58'],
+    medic:['#267e85',brass],giant:['#667489','#b0c7d5'],tiger:['#fa923f',bone],
+    goblin:['#76a144','#c9ed77'],lich:['#6c3b94','#9fefff'],skeleton:['#a49986',bone],
+    swampMonster:['#476d52','#bed165'],demon:['#a42a3c','#ff9844'],moth:['#794b91','#f0baff'],
+    drake:['#a34236','#ffbc67'],bulwark:['#595169','#df9a74'],stalker:['#553960','#fa739f'],
+    regent:['#7041a4','#d3abff'],sovereign:['#33274e','#ffbe42']
+  };
+  const [c,h]=palettes[k];
+  const path=(d,f,s=ink)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="1.45" stroke-linejoin="round"/>`;
+  const dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const wing=path('M23 25Q18 7 2 6L5 22L14 26L5 29L10 40L23 32Z',c)+path('M19 23L7 11L9 19Z M16 30L10 35L11 30Z',h,'none');
+  const mirror=s=>'<g transform="translate(48 0) scale(-1 1)">'+s+'</g>';
+  const crown=path('M14 14L11 4L20 8L24 1L29 8L37 4L34 14Z',brass)+dot(24,9,2,c);
+  const sword=path('M33 30L39 20L40 8L46 3L46 21L38 32Z',steel)+path('M30 24L43 30L41 33L29 27Z',brass);
+  const shield=path('M20 23L30 19L42 23L40 36L30 44L20 36Z',h)+path('M23 25L30 22L39 25L37 34L30 40L23 34Z',c)+path('M30 25L34 31L30 37L26 31Z',h,'none');
+  const feet=path('M14 32H30L35 43H25L22 37L19 43H8Z',ink);
+  const torso=feet+path('M13 19L26 17L35 28L29 36L12 34L7 28Z',c)+path('M12 26L29 30L27 34L11 30Z',h);
+  const hood=path('M7 22L13 10L23 4L33 12L35 23L21 26Z',c)+path('M17 20L23 11L32 15L32 22L21 23Z',ink);
+  const eyes=dot(24,18,1.6,h)+dot(31,18,1.6,h);
+  const skull=path('M15 18V11L22 7L32 10L35 20L31 21V25H22L21 21Z',bone)+dot(23,17,2.6,ink)+dot(32,17,2.1,ink);
+  const horns=path('M18 16L7 13L4 2L12 9L20 8M29 12L39 8L41 2L42 14L32 18',h);
+  const staff=path('M38 12H41V43H38Z',brass)+dot(39,10,6,c)+dot(39,9,3.8,h);
+  const cloak=path('M14 19L3 42L14 39L24 44L34 41L28 20Z',c)+path('M19 24L13 38L22 36L27 40L26 25Z',ink);
+  let body=torso+hood+eyes;
+  switch(k) {
+    case 'tiger':
+      body=path('M9 29Q0 27 4 13L8 21L16 22L32 19L36 37L42 42H31L25 34L16 35L15 42H5Z',c)+
+      path('M22 23L23 9L29 14L38 13L43 8L44 25L36 31L27 28Z',c)+path('M10 23L14 30L16 22M18 22L21 29L22 21M31 13L34 20L36 13',ink)+path('M33 24L42 22L43 27L36 30Z',bone)+dot(30,21,2,ink);break;
+    case 'husk':body=torso+hood+eyes+path('M19 11Q4 12 4 1L18 5L20 10Q27 0 36 1L31 9Z',h);break;
+    case 'toad':body=feet+path('M4 36Q2 12 21 15Q42 8 46 32L37 39H12Z',c)+dot(19,15,7,h)+dot(36,14,7,h)+dot(20,15,3,ink)+dot(37,14,3,ink)+path('M14 26L40 24L30 32Z',ink);break;
+    case 'bloom':body=cloak+Array.from({length:8},(_,i)=>dot(24+13*Math.cos(i*Math.PI/4),19+11*Math.sin(i*Math.PI/4),7,c)).join('')+dot(24,19,10,h)+dot(24,19,5,ink);break;
+    case 'root':body=path('M3 45L14 25L3 11L14 16L13 3L23 15L33 4L32 18L46 11L35 27L46 44L27 35L20 46L15 37Z',c)+crown+dot(22,22,3,h)+dot(31,21,3,h);break;
+    case 'gnat':
+    case 'moth': body=wing+mirror(wing)+path('M18 8L24 18L30 8L25 21L27 34L24 41L21 34L23 21Z',brass)+dot(24,20,5,h);break;
+    case 'drake':body=wing+path('M2 40L20 29L27 10L41 14L47 23L35 25L30 38L23 43L24 35Z',c)+path('M21 26L34 26L28 35Z',h)+dot(36,17,2,brass);break;
+    case 'giant':case 'swampMonster':case 'bulwark':
+      body=feet+path('M4 34L2 20L12 14L16 7H29L33 15L43 20L45 35L33 38L29 31L14 33L9 39Z',c)+path('M4 21L14 17L11 27L4 29M20 10H30L33 17H19Z',h)+path('M20 19H33L28 22H21Z',ink)+(k==='bulwark'?shield:k==='swampMonster'?horns:dot(23,28,3,brass));break;
+    case 'goblin':body=torso+path('M14 21L3 10L15 12L24 6L35 12L43 10L34 22L24 27Z',c)+dot(23,16,2,ink)+dot(31,16,2,ink)+sword;break;
+    case 'medic': body=cloak+hood+eyes+dot(33,31,10,bone)+path('M31 24H35V29H40V33H35V38H31V33H26V29H31Z','#bd314c','none');break;
+    case 'skeleton':body=torso+skull+sword;break;
+    case 'archer':body+=path('M33 6Q53 23 33 42L37 34L40 23L36 12Z',brass)+path('M24 23H47L42 19V27L47 23',bone);break;
+    case 'mage':body=cloak+hood+eyes+path('M6 18L17 3L30 1L25 6L35 18Z',c)+staff;break;
+    case 'lich':body=cloak+hood+skull+staff+crown;break;
+    case 'demon':body=wing+body+horns+sword;break;
+    case 'regent':case 'sovereign':body=cloak+hood+eyes+crown+(k==='regent'?staff:sword+shield);break;
+    case 'stalker':body+=sword+path('M3 42L15 26L20 30Z',h);break;
+    default: body=torso+path('M12 18V11Q21 1 31 9L35 22L27 25L25 18H18V24H12Z',h)+path('M20 14H35V18H20Z',ink)+path('M12 10L6 5L23 3L26 7Z',c)+sword;
+  }
+  return '<svg aria-hidden="true" viewBox="0 0 48 48">'+body+'</svg>';
+}
 
-  enemies.filter(e => e.typeKey === 'skeleton' && !e.alive).forEach(skeleton => {
-    if (skeleton.turnsDead === undefined) skeleton.turnsDead = 0;
-    skeleton.turnsDead++;
-    const hasAliveEnemies = enemies.some(e => e.alive);
-    if (skeleton.turnsDead >= 4 && hasAliveEnemies) {
-      skeleton.alive = true;
-      skeleton.battleHp = skeleton.maxHp;
-      skeleton.hp = skeleton.maxHp;
-      skeleton.atkTimer = 0;
-      skeleton.turnsDead = 0;
-      battleLog(`${skeleton.icon} ${skeleton.name} rises from the grave!`, 'warn');
-    }
-  });
+function landscape() {
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  return `<svg class="vista" viewBox="0 0 960 500" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#14142f"/><stop offset="1" stop-color="${state.wave>10?'#b0444e':'#56538c'}"/></linearGradient>
+      <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#38344a"/><stop offset="1" stop-color="#151522"/></linearGradient>
+      <radialGradient id="fire"><stop stop-color="#ff9c4e" stop-opacity=".7"/><stop offset="1" stop-color="#ff712e" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="960" height="190" fill="url(#sky)"/>
+    ${repeat(65,i=>`<circle cx="${i*137%960}" cy="${i*i*23%128}" r="${i%3*.5+.4}" fill="#ffeeca" opacity=".65"/>`)}
+    <circle cx="480" cy="73" r="76" fill="url(#fire)"/><circle cx="480" cy="73" r="40" fill="#ffe2ab"/>
+    <circle cx="491" cy="66" r="${state.wave>10?39:32}" fill="#28203c"/>
+    <path fill="#302643" d="M0 94L94 40L182 108L247 52L350 112L383 93L497 146L612 90L654 106L772 21L858 97L960 33V190H0Z"/>
+    ${repeat(68,i=>`<path fill="#191a2d" d="M${i*15-20} 170l20 -${28+i*i%67}L${i*15+20} 170Z"/>`)}
+    <path fill="url(#earth)" d="M0 158H960V500H0Z"/>
+    ${repeat(10,i=>`<path stroke="#131222" stroke-width="2" opacity=".4" d="M0 ${162+i*i*4}h960 M${i*100} 158L${i*170-320} 500"/>`)}
+    ${[0,875].map(x=>`<g transform="translate(${x} 0)"><path fill="#161625" stroke="#4e475d" stroke-width="3" d="M0 500V52H18V70H34V52H53V70H69V52H85V500Z"/>
+      ${repeat(11,i=>`<path d="M0 ${100+i*37}h85m-${i%2?25:57} 0v37" stroke="#322e42" stroke-width="3"/>`)}
+      <path d="M24 90H61V181L42 207L24 181Z" fill="${x?'#912e43':'#176071'}" stroke="#d4a655" stroke-width="2"/><path d="M42 116L53 140L42 162L31 140Z" fill="#edc67a"/>
+      ${[248,412].map(y=>`<g transform="translate(42 ${y})"><circle r="76" fill="url(#fire)"/><path d="M-9 0L-4 18H4L9 0Z" fill="#291f27"/><path d="M-7 0L-10 -12L-3 -8L1 -29L9 -9L6 0Z" fill="#ffb550"/></g>`).join('')}</g>`).join('')}
+  </svg>`;
+}
+function renderBattleUnits() {
+  const {allies,enemies}=battleState;
+  function deploy(units,side) {
+    const host=$(side?'battleEnemies':'battleAllies');
+    const bands=side?[units.filter((_,i)=>i%2===0),units.filter((_,i)=>i%2)]:
+      [units.filter(t=>!t.rear),units.filter(t=>t.rear)];
+    host.innerHTML=bands.map((line,row)=>line.map((u,i)=>{
+      const hp=side?u.hp:u.battleHp;
+      const x=side?(row?78:62):(row?22:38);
+      const y=31+64*(i+.5)/line.length;
+      const size=Math.min(u.isBoss?22:17,Math.max(5,62/line.length-1));
+      const detail=u.name+' · '+hp+'/'+u.maxHp+' HP · '+(u.alive?(u.turnsTilAtk-u.atkTimer)+' turns to attack':'Fallen');
+      return `<div class="fighter ${side?'foe':'ally'} ${u.alive?'':'fallen'} ${u.isBoss?'lord':''}" id="unit${u.id}" title="${detail}" aria-label="${detail}" style="left:${x}%;top:${y}%;width:min(12cqw,${size}cqh)">
+        <div class="pawn">${figure(u.typeKey)}</div>
+        <div class="vital"><i style="width:${100*hp/u.maxHp}%"></i></div>
+        <span>${u.alive?hp:'✝'}${u.alive && u.barrier?'<small> +'+u.barrier+'</small>':''}</span></div>`;
+    }).join('')).join('');
+  }
+  deploy(allies,false);
+  deploy(enemies,true);
+  const boss=enemies.find(e=>e.alive && e.isBoss && e.typeKey!=='lich');
+  $('omen').textContent=state.wave>20?(state.plan==='filter' && battleState.round<6?'Filtered · ':'☠ Poison · ')+(3-battleState.round%3)+' rounds':boss?boss.name+' · Sweep in '+(6-battleState.round%6):'';
+  $('forces').textContent=allies.filter(living).length+' standing   ⚔   '+enemies.filter(living).length+' foes';
+}
 
-  aliveAllies.forEach(ally => {
-    if (!ally.alive) return;
-    ally.atkTimer++;
-    if (ally.atkTimer >= ally.turnsTilAtk) {
-      ally.atkTimer = 0;
-      const currentAlive = enemies.filter(e => e.alive);
-      let targets = currentAlive.filter(e => ally.airCapable || !e.airOnly);
-      let glancingBlow = false;
-      if (!targets.length) {
-        if (currentAlive.length && currentAlive.every(e => e.airOnly)) {
-          targets = currentAlive; glancingBlow = true;
-        } else return;
-      }
-      const target = targets[Math.floor(Math.random() * targets.length)];
-      let dmg = rand(ally.hpMin, ally.hpMax);
-      let isCrit = Math.random() < ally.critChance;
-      if (isCrit) dmg *= 2;
-      if (glancingBlow) dmg = Math.max(1, Math.floor(dmg * 0.25));
-      target.hp -= dmg;
-      if (target.hp <= 0) { target.hp = 0; target.alive = false; }
-      const suffix = glancingBlow ? ' (glancing)' : isCrit ? ' (CRIT!)' : '';
-      battleLog(`${ally.icon} ${ally.name} hits ${target.icon} ${target.name} for ${dmg}${suffix} — ${Math.max(0, target.hp)} HP left`, isCrit ? 'crit' : 'dmg');
-    }
-  });
-
-  aliveEnemies.forEach(enemy => {
-    if (!enemy.alive) return;
-    enemy.atkTimer++;
-    if (enemy.atkTimer >= enemy.turnsTilAtk) {
-      enemy.atkTimer = 0;
-      let targets = allies.filter(a => a.alive);
-      if (!targets.length) return;
-      const target = targets[Math.floor(Math.random() * targets.length)];
-      let dmg = rand(enemy.hpMin, enemy.hpMax);
-      let isCrit = Math.random() < enemy.critChance;
-      if (isCrit) dmg *= 2;
-
-      let dodgedMsg = '';
-      let evaded = false;
-      target.equipment.forEach(eqId => {
-        if (eqId !== null && !evaded) {
-          const eq = state.equipment.find(e => e.id === eqId);
-          if (eq && EQUIPMENT_DEFS[eq.typeKey].evasion) {
-            if (Math.random() < EQUIPMENT_DEFS[eq.typeKey].evasion) {
-              evaded = true;
-              dodgedMsg = ` · ${eq.icon} Evaded!`;
-            }
-          }
-        }
-      });
-      if (evaded) dmg = 0;
-      
-      let blockMsg = '';
-      if (!evaded && target.typeKey !== 'giant') {
-        const giantsAlive = allies.filter(a => a.alive && a.typeKey === 'giant');
-        const giant = giantsAlive.length > 0 ? giantsAlive.reduce((max, g) => g.battleHp > max.battleHp ? g : max) : null;
-        if (giant) {
-          const blocked = Math.max(1, Math.floor(dmg * 0.25));
-          dmg -= blocked;
-          giant.battleHp = Math.max(0, giant.battleHp - blocked);
-          if (giant.battleHp <= 0) { giant.battleHp = 0; giant.alive = false; }
-          blockMsg = ` · 🗿 Giant blocks ${blocked}`;
-        }
-      }
-      target.battleHp -= dmg;
-      if (target.battleHp <= 0) { target.battleHp = 0; target.alive = false; }
-      let msg = `${enemy.icon} ${enemy.name} strikes ${target.icon} ${target.name} for ${dmg}${isCrit ? ' (CRIT!)' : ''}${blockMsg}${dodgedMsg} — ${Math.max(0, target.battleHp)} HP left`;
-      if (enemy.lifesteal > 0) {
-        const healed = Math.min(enemy.lifesteal, enemy.maxHp - enemy.hp);
-        enemy.hp = Math.min(enemy.maxHp, enemy.hp + enemy.lifesteal);
-        if (healed > 0) msg += ` · Lifesteal +${healed} HP`;
-      }
-      battleLog(msg, isCrit ? 'crit' : 'dmg');
-    }
-  });
-
-  const anyAliveAllies = allies.some(a => a.alive);
-  const anyAliveEnemies = enemies.some(e => e.alive);
-
+function renderRound() {
+  $('battleRound').textContent = 'Round '+battleState.round;
   renderBattleUnits();
-
-  if (!anyAliveEnemies) {
-    battleState.done = true; battleState.won = true;
-    battleLog('All enemies defeated!', 'win');
-    setTimeout(() => resolveBattle(true), 800 / battleSpeed);
-    return;
+  if (battleSkipped || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(const id of battleState.poisoned||[]){
+    const label=document.createElement('strong');
+    label.className='hit poison';label.textContent='☠ −'+acidDamage();
+    $('unit'+id).append(label);
+    label.animate([{transform:'translateY(0)'},{transform:'translateY(-32px)',opacity:0}],{duration:520/battleSpeed,fill:'both'}).onfinish=()=>label.remove();
   }
-  if (!anyAliveAllies) {
-    battleState.done = true; battleState.won = false;
-    battleLog('Your garrison has fallen...', 'lose');
-    setTimeout(() => resolveBattle(false), 800 / battleSpeed);
-    return;
-  }
+  const offsets={};
+  const field=$('field'), rect=field.getBoundingClientRect();
+  const ms=640/battleSpeed;
+  battleState.hits.forEach(([from,to,value,crit],index)=>{
+    const source=$('unit'+from.id), target=$('unit'+to.id);
+    const a=source.getBoundingClientRect(), b=target.getBoundingClientRect();
+    const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+    const delay=ms*.36*index/battleState.hits.length;
+    const ranged=from.airCapable || from.airOnly || from.isBoss;
+    const move=ranged?-6*Math.sign(dx):dx*.83;
+    const pawn=source.querySelector('.pawn');
+    source.style.zIndex=3;
+    pawn.animate([{transform:'none'},{transform:`translate(${move}px,${ranged?0:dy*.9}px) scale(1.12)`,offset:.45},{transform:'none'}],{duration:ms*.55,delay});
+    if (ranged) {
+      const bolt=document.createElement('i');
+      bolt.className='missile '+from.typeKey;
+      Object.assign(bolt.style,{left:(a.left+a.width/2-rect.left)+'px',top:(a.top+a.height/2-rect.top)+'px',rotate:Math.atan2(dy,dx)+'rad'});
+      field.append(bolt);
+      bolt.animate([{translate:'0px 0px'},{translate:dx+'px '+dy+'px'}],{duration:ms*.25,delay,fill:'both'}).onfinish=()=>bolt.remove();
+    }
+    target.querySelector('svg').animate([{filter:'brightness(3)'},{filter:'none'}],{duration:ms*.28,delay:delay+ms*.25});
+    const count=offsets[to.id]||0;
+    offsets[to.id]=count+1;
+    const label=document.createElement('strong');
+    label.className='hit'+(crit?' critical':'');
+    label.textContent=value===0?'Guard':(crit?'✦ ':'')+'−'+value;
+    label.style.left=(30+((count+1)%3-1)*50)+'%';
+    target.append(label);
+    label.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-42px)',opacity:0}],{duration:ms*.43,delay:delay+ms*.25,fill:'both'}).onfinish=()=>label.remove();
+  });
+}
 
-  scheduleTick();
+const living = u=>u.alive;
+const pick = list=>list[rand(0,list.length-1)];
+function advanceRound() {
+  const b = battleState, {allies,enemies} = b;
+  b.round++;
+  b.hits=[];
+  if(b.round===1 && state.plan==='volley') {
+    for(const foe of enemies) {
+      foe.hp=Math.max(0,foe.hp-14);
+      if(!foe.hp) {foe.alive=false;foe.turnsDead=0;}
+      b.hits.push([{id:'Volley',typeKey:'volley',airCapable:true},foe,14,false]);
+    }
+    battleLog('Fire volley · 14 damage to every foe','crit');
+  }
+  const team = allies.filter(living);
+  const [,spell,hunt] = activeBonds(team);
+  const cover = team.some(t=>!t.rear);
+  for (const e of enemies) {
+    if (b.round>1 && !e.alive && e.typeKey==='skeleton' && ++e.turnsDead>=4) {
+      e.hp=e.maxHp; e.alive=true; e.atkTimer=0;
+      battleLog('A skeleton rises from the grave.','warn');
+    }
+  }
+  for (const t of team) {
+    if (++t.atkTimer<t.turnsTilAtk) continue;
+    t.atkTimer=0;
+    const foes=enemies.filter(living);
+    if(t.typeKey==='medic' && foes.length) {
+      const patient=team.reduce((a,c)=>a.maxHp-a.battleHp>=c.maxHp-c.battleHp?a:c);
+      const heal=Math.min(t.level===2?8:5,patient.maxHp-patient.battleHp);
+      patient.battleHp+=heal;
+      if(state.wave>20)patient.antidote=true;
+      if(heal)battleLog('Medic → '+patient.name+' +'+heal+' HP','heal');
+    }
+    if (!foes.length) break;
+    const preferred=foes.filter(e=>e.airOnly===t.airCapable);
+    const ambushers=state.wave>10 && t.airCapable ? foes.filter(e=>e.typeKey==='stalker') : [];
+    const pool=preferred.length?preferred:ambushers.length?ambushers:foes;
+    const target=hunt && !t.airCapable ? pool.reduce((a,c)=>a.hp<c.hp?a:c) : pick(pool);
+    const elevated=t.rear && t.airCapable;
+    const crit=Math.random()<t.critChance+(elevated && state.commander===2 ? .15:0);
+    let damage=rand(t.hpMin,t.hpMax)+(elevated && cover?1:0)+(spell && t.airCapable?(state.wave>10?4:2):0);
+    if (crit) damage*=2;
+    if(state.wave>20)damage=mireAttack(t,target,damage,b);
+    if (!t.airCapable && target.airOnly) damage=Math.max(1,Math.floor(damage/4));
+    if (target.typeKey==='bulwark' && t.typeKey!=='mage' && !(spell && t.airCapable)) damage=Math.max(1,damage-5);
+    target.hp=Math.max(0,target.hp-damage);
+    if (!target.hp) {target.alive=false; target.turnsDead=0;}
+    b.hits.push([t,target,damage,crit]);
+    battleLog(t.icon+' '+t.name+' → '+target.name+' −'+damage+(crit?' CRIT!':''),crit?'crit':'dmg');
+  }
+  const marked=new Set();
+  for (const e of enemies.filter(living)) {
+    if (++e.atkTimer<e.turnsTilAtk) continue;
+    e.atkTimer=0;
+    const survivors=allies.filter(living);
+    if (!survivors.length) break;
+    const front=survivors.filter(t=>!t.rear);
+    const rear=survivors.filter(t=>t.rear);
+    const sweep=b.round%6===0 && {demon:16,regent:10,sovereign:14}[e.typeKey];
+    const rearFirst=e.typeKey==='stalker' || (sweep && (e.typeKey==='regent' || (e.typeKey==='sovereign' && rear.length>front.length)));
+    const line=rearFirst?rear:front;
+    const pool=line.length?line:survivors;
+    if (sweep) battleLog(e.name+' sweeps the '+(pool[0].rear?'rear':'front')+'!','warn');
+    const unmarked=state.wave>10 && (e.typeKey==='stalker'||e.typeKey==='drake')?
+      pool.filter(t=>!marked.has(t.id)) : [];
+    for (const t of sweep?pool:[pick(unmarked.length?unmarked:pool)]) {
+      if(e.typeKey==='stalker'||e.typeKey==='drake') marked.add(t.id);
+      if (!t.alive) continue;
+      const crit=!sweep && Math.random()<e.critChance;
+      let damage=sweep || rand(e.hpMin,e.hpMax)*(crit?2:1);
+      if (!t.rear && activeBonds(allies)[0]) damage=Math.ceil(damage*.8);
+      if (!t.rear && state.commander===1) damage=Math.max(1,damage-1);
+      if (Object.values(t.equipmentData||{}).some(k=>Math.random()<(EQUIPMENT_DEFS[k].evasion||0))) damage=0;
+      if(damage && t.barrier) {
+        const absorbed=Math.min(damage,t.barrier);
+        damage-=absorbed;
+        t.barrier-=absorbed;
+        battleLog(t.name+' blocked '+absorbed+' with '+plans[state.plan][0],'info');
+      }
+      const guard=allies.filter(a=>a.alive && a.typeKey==='giant').sort((a,c)=>c.battleHp-a.battleHp)[0];
+      if (damage && guard && t.typeKey!=='giant') {
+        const block=Math.min(guard.battleHp,Math.max(1,Math.floor(damage/4)));
+        damage-=block;
+        guard.battleHp-=block;
+        guard.alive=guard.battleHp>0;
+        b.hits.push([e,guard,block,false]);
+        battleLog('Giant absorbs '+block,'info');
+      }
+      if(state.wave>10 && t.rear && t.airCapable && allies.some(a=>a.alive && !a.rear) && damage) {
+        if(!t.coverRound)t.coverRound=b.round;
+        if(b.round===t.coverRound) {
+          const limit=Math.floor(t.maxHp*.4);
+          const allowed=Math.min(damage,limit-(t.coverDamage||0));
+          if(allowed<damage)battleLog(t.name+' takes cover · blocked '+(damage-allowed),'info');
+          damage=allowed;
+          t.coverDamage=(t.coverDamage||0)+damage;
+        }
+      }
+      t.battleHp=Math.max(0,t.battleHp-damage);
+      t.alive=t.battleHp>0;
+      b.hits.push([e,t,damage,crit && damage>0]);
+      let heal=0;
+      if (damage && e.lifesteal) {
+        heal=Math.min(e.maxHp-e.hp,allies.some(a=>a.alive && a.typeKey==='mage')?5:10);
+        e.hp+=heal;
+      }
+      battleLog(e.icon+' '+e.name+' → '+t.name+' −'+damage+(crit && damage?' CRIT!':'')+(heal?' · Drain +'+heal:''),crit?'crit':'dmg');
+    }
+  }
+  poisonPulse(b);
+  b.won=!enemies.some(living);
+  b.done=b.won || !allies.some(living) || b.round>=250;
+  if (!battleSkipped) renderRound();
+  if (b.done) battleLog(b.won?'All enemies defeated!':b.round>=250?'Siege lost after 250 rounds.':'Your garrison has fallen…',b.won?'win':'lose');
 }
 
 function resolveBattle(won) {
+  if (won) recordWin();
   // Sync HP back to main roster state
   battleState.allies.forEach(bAlly => {
     const troop = state.troops.find(t => t.id === bAlly.id);
@@ -1165,16 +1641,16 @@ function resolveBattle(won) {
     continueBtn.style.borderColor = 'var(--blood-bright)';
   } else if (state.wave >= WAVES.length) {
     state.continueAction = 'win';
-    continueBtn.textContent = 'Claim Final Victory';
+    continueBtn.textContent = 'Claim victory';
     continueBtn.style.background = 'var(--purple)';
     continueBtn.style.borderColor = 'var(--gold-bright)';
-    state.battleResult = { goldReward: 2 + state.wave };
+    state.battleResult = { goldReward: bounty(state.wave) };
   } else {
     state.continueAction = 'next_wave';
-    continueBtn.textContent = 'Continue to Next Day';
+    continueBtn.textContent = state.wave===20?'Enter the Acid Mire · Night 21':state.wave===10?'Enter the Eclipse · Night 11':'Continue to Next Day';
     continueBtn.style.background = 'var(--gold-dim)';
     continueBtn.style.borderColor = 'var(--gold-bright)';
-    state.battleResult = { goldReward: 2 + state.wave };
+    state.battleResult = { goldReward: bounty(state.wave) };
   }
 
   // Swap UI buttons
@@ -1196,16 +1672,10 @@ function handleContinueClick() {
   document.getElementById('speed2Btn').disabled = false;
   document.getElementById('speed3Btn').disabled = false;
 
-  // Clear dead troops & strip equipment globally
-  const deadTroops = state.troops.filter(t => t.hp <= 0);
-  deadTroops.forEach(t => {
-    t.equipment.forEach(eqId => {
-      if (eqId !== null) {
-        const idx = state.equipment.findIndex(e => e.id === eqId);
-        if (idx >= 0) state.equipment.splice(idx, 1);
-      }
-    });
-  });
+  // Defeated troops are eligible for one rescue until the following battle.
+  state.wounded=state.wave>=10 && state.continueAction==='next_wave'
+    ? state.troops.filter(t=>t.hp<=0) : [];
+  // Only unequipped items exist in the shared inventory.
   state.troops = state.troops.filter(t => t.hp > 0);
 
   // 2. Strict Routing Evaluation
@@ -1225,17 +1695,25 @@ function handleContinueClick() {
 }
 
 function startNextWave() {
-  const reward = state.battleResult.goldReward;
+  const reward = state.battleResult.goldReward + (state.route==='elite'?patrol().bonus:0);
+  if (state.route==='elite' && Math.random()<.75) awardGear();
+  state.route=null;
+  state.plan=null;
   state.gold += reward;
   log(`Wave ${state.wave} defeated! Earned ${reward}g.`, 'win');
   generateEquipmentDrops(state.wave);
 
+  window.scrollTo(0,0);
+  state.focus=null;
   state.wave++;
   state.day++;
   
   // Clear isolated state
   state.continueAction = null;
   state.battleResult = null;
+  if(state.wave===21){
+    try{localStorage.setItem(mireKey,JSON.stringify(state))}catch{log('Checkpoint unavailable in this browser.','warn')}
+  }
   
   // Return seamlessly to the main screen
   renderAll();
@@ -1268,18 +1746,18 @@ function generateEquipmentDrops(wave) {
   };
   
   const rates = dropRates[wave] || { tier1: 0.33, tier2: 0.10 };
-  const allEquipment = Object.keys(EQUIPMENT_DEFS);
+  const allEquipment = availableGear();
   const tier1Eq = allEquipment.filter(k => EQUIPMENT_DEFS[k].tier === 1);
   const tier2Eq = allEquipment.filter(k => EQUIPMENT_DEFS[k].tier === 2);
   
   let drops = [];
   
-  if (Math.random() < rates.tier1) {
+  if (Math.random() < rates.tier1*.8) {
     const eq = tier1Eq[Math.floor(Math.random() * tier1Eq.length)];
     drops.push(eq);
   }
   
-  if (Math.random() < rates.tier2) {
+  if (Math.random() < rates.tier2*.8) {
     const eq = tier2Eq[Math.floor(Math.random() * tier2Eq.length)];
     drops.push(eq);
   }
@@ -1302,20 +1780,13 @@ function equipItem(troopId, equipId, slot) {
   const eq = state.equipment.find(e => e.id === equipId);
   if (!eq) return;
   
-  if (troop.equipment[slot] !== null) {
-    if (troop.equipmentData === undefined) troop.equipmentData = {};
-    const oldTypeKey = troop.equipmentData[slot];
-    if (oldTypeKey) {
-      removeEquipmentEffects(troop, oldTypeKey);
-    }
-  }
-  
+  if (troop.equipment[slot] !== null) unequipItem(troopId,slot);
   troop.equipment[slot] = equipId;
   if (troop.equipmentData === undefined) troop.equipmentData = {};
   troop.equipmentData[slot] = eq.typeKey;
   
   const eqDef = EQUIPMENT_DEFS[eq.typeKey];
-  applyEquipmentEffects(troop, eq.typeKey, eqDef);
+  rebuildStats(troop);
   
   state.equipment = state.equipment.filter(e => e.id !== equipId);
   
@@ -1331,10 +1802,6 @@ function unequipItem(troopId, slot) {
   const typeKey = troop.equipmentData[slot];
   const equipId = troop.equipment[slot];
   
-  if (typeKey) {
-    removeEquipmentEffects(troop, typeKey);
-  }
-  
   const eqDef = EQUIPMENT_DEFS[typeKey];
   state.equipment.push({
     id: equipId,
@@ -1345,6 +1812,7 @@ function unequipItem(troopId, slot) {
   
   troop.equipment[slot] = null;
   delete troop.equipmentData[slot];
+  rebuildStats(troop);
   
   log(`${troop.name} unequipped ${eqDef.icon} ${eqDef.name}`, 'info');
   renderAll();
@@ -1369,27 +1837,17 @@ function applyEquipmentEffects(troop, eqTypeKey, eqDef) {
   }
 }
 
-function removeEquipmentEffects(troop, eqTypeKey) {
-  const eqDef = EQUIPMENT_DEFS[eqTypeKey];
-  if (!eqDef) return;
-  
-  if (eqDef.hpMult) {
-    const oldMaxHp = troop.maxHp;
-    troop.maxHp = Math.floor(troop.maxHp / eqDef.hpMult);
-    const removed = oldMaxHp - troop.maxHp;
-    troop.hp = Math.max(1, troop.hp - removed);
-    troop.hp = Math.min(troop.hp, troop.maxHp);
+function rebuildStats(troop) {
+  const base = TROOP_DEFS[troop.typeKey];
+  const upgrade = troop.level===2 ? TROOP_UPGRADES[troop.typeKey] : {};
+  // Keep wounds when removing armor would bring the wearer below 1 HP.
+  const lost = troop.maxHp-troop.hp+(troop.armorDebt || 0);
+  for (const key of ['maxHp','hpMin','hpMax','critChance','turnsTilAtk']) {
+    troop[key]=upgrade[key] ?? base[key];
   }
-  if (eqDef.dmgMult) {
-    troop.hpMin = Math.floor(troop.hpMin / eqDef.dmgMult);
-    troop.hpMax = Math.floor(troop.hpMax / eqDef.dmgMult);
-  }
-  if (eqDef.tta !== undefined) {
-    troop.turnsTilAtk = Math.max(1, troop.turnsTilAtk - eqDef.tta);
-  }
-  if (eqDef.critChance) {
-    troop.critChance = Math.max(0, troop.critChance - eqDef.critChance);
-  }
+  for (const k of Object.values(troop.equipmentData||{})) applyEquipmentEffects(troop,k,EQUIPMENT_DEFS[k]);
+  troop.hp=Math.max(1,troop.maxHp-lost);
+  troop.armorDebt=Math.max(0,1+lost-troop.maxHp);
 }
 
 function renderEquipmentInventory() {
@@ -1436,7 +1894,8 @@ function showEquipmentMenu(eq) {
   
   const instructionDiv = document.createElement('div');
   instructionDiv.style.cssText = 'font-size:1rem;color:var(--parchment);margin-bottom:20px;';
-  instructionDiv.textContent = 'Select a troop and slot to equip this item:';
+  const info = {quickBoots:'Attack 1 turn sooner',leatherArmor:'+25% health',sharpenedSteel:'+25% damage',fullPlate:'Double health, attacks take 2 more turns',hotShot:'+50% damage and +25% crit chance',roguesCape:'25% dodge chance',starblade:'+40% damage, attack 1 turn sooner'};
+  instructionDiv.textContent = info[eq.typeKey]+' · Choose a slot';
   modalContent.appendChild(instructionDiv);
   
   troopsWithSlots.forEach(({ troop, slots }) => {
@@ -1480,71 +1939,6 @@ function showEquipmentMenu(eq) {
   document.getElementById('modal').style.display = 'flex';
 }
 
-function skipBattle() {
-  battleSkipped = true;
-  if (battleTimer) clearTimeout(battleTimer);
-
-  const { allies, enemies } = battleState;
-  let round = 0;
-  const MAX = 500;
-
-  while (round < MAX) {
-    round++;
-    const aliveAllies = allies.filter(a => a.alive);
-    const aliveEnemies = enemies.filter(e => e.alive);
-    if (!aliveEnemies.length || !aliveAllies.length) break;
-
-    aliveAllies.forEach(ally => {
-      if (!ally.alive) return;
-      ally.atkTimer++;
-      if (ally.atkTimer >= ally.turnsTilAtk) {
-        ally.atkTimer = 0;
-        let targets = aliveEnemies.filter(e => e.alive && (ally.airCapable || !e.airOnly));
-        let glancing = false;
-        if (!targets.length) {
-          const onlyMothsLeft = aliveEnemies.filter(e => e.alive).every(e => e.airOnly);
-          if (onlyMothsLeft) { targets = aliveEnemies.filter(e => e.alive); glancing = true; }
-          else return;
-        }
-        const target = targets[Math.floor(Math.random() * targets.length)];
-        let dmg = rand(ally.hpMin, ally.hpMax);
-        if (Math.random() < ally.critChance) dmg *= 2;
-        if (glancing) dmg = Math.max(1, Math.floor(dmg * 0.25));
-        target.hp -= dmg;
-        if (target.hp <= 0) { target.hp = 0; target.alive = false; }
-      }
-    });
-
-    aliveEnemies.forEach(enemy => {
-      if (!enemy.alive) return;
-      enemy.atkTimer++;
-      if (enemy.atkTimer >= enemy.turnsTilAtk) {
-        enemy.atkTimer = 0;
-        let targets = aliveAllies.filter(a => a.alive);
-        if (!targets.length) return;
-        const target = targets[Math.floor(Math.random() * targets.length)];
-        let dmg = rand(enemy.hpMin, enemy.hpMax);
-        if (Math.random() < enemy.critChance) dmg *= 2;
-        if (target.typeKey !== 'giant') {
-          const giant = allies.find(a => a.alive && a.typeKey === 'giant');
-          if (giant) {
-            const blocked = Math.max(1, Math.floor(dmg * 0.25));
-            dmg -= blocked;
-            giant.battleHp = Math.max(0, giant.battleHp - blocked);
-            if (giant.battleHp <= 0) { giant.battleHp = 0; giant.alive = false; }
-          }
-        }
-        target.battleHp -= dmg;
-        if (target.battleHp <= 0) { target.battleHp = 0; target.alive = false; }
-        if (enemy.lifesteal > 0) enemy.hp = Math.min(enemy.maxHp, enemy.hp + enemy.lifesteal);
-      }
-    });
-  }
-
-  const won = enemies.every(e => !e.alive);
-  resolveBattle(won);
-}
-
 function setSpeed(s) {
   battleSpeed = s;
   document.getElementById('speed1Btn').classList.toggle('active', s === 1);
@@ -1556,50 +1950,15 @@ function setSpeed(s) {
 // BATTLE RENDERING
 // ═══════════════════════════════════════════
 function renderBattleFrame() {
+  $('field').classList.toggle('acid',state.wave>20);
+  $('scenery').innerHTML=landscape();
   renderBattleUnits();
   document.getElementById('battleLog').innerHTML = '';
-}
-
-function renderBattleUnits() {
-  if (!battleState) return;
-  const alliesEl = document.getElementById('battleAllies');
-  const enemiesEl = document.getElementById('battleEnemies');
-
-  alliesEl.innerHTML = '';
-  battleState.allies.forEach(a => {
-    const pct = Math.max(0, (a.battleHp / a.maxHp) * 100);
-    const barColor = pct > 50 ? 'var(--green)' : pct > 25 ? 'var(--gold)' : 'var(--blood-bright)';
-    const div = document.createElement('div');
-    div.className = 'battle-unit' + (!a.alive ? ' dead' : '');
-    div.innerHTML = `
-      <div class="battle-unit-name">${a.icon} ${a.name} ${!a.alive ? '<span style="color:var(--blood-bright);font-size:0.8rem;">[DEFEATED]</span>' : ''}</div>
-      <div style="background:var(--stone-mid);border-radius:4px;height:8px;margin-top:8px;">
-        <div style="width:${pct}%;height:8px;border-radius:4px;background:${barColor};transition:width 0.2s;"></div>
-      </div>
-      <div style="font-size:0.85rem;font-weight:600;color:var(--parchment-dim);margin-top:4px;">${a.battleHp}/${a.maxHp} HP</div>
-    `;
-    alliesEl.appendChild(div);
-  });
-
-  enemiesEl.innerHTML = '';
-  battleState.enemies.forEach(e => {
-    const pct = Math.max(0, (e.hp / e.maxHp) * 100);
-    const barColor = e.isBoss ? 'var(--purple)' : (pct > 50 ? 'var(--blood-bright)' : 'var(--gold)');
-    const div = document.createElement('div');
-    div.className = 'battle-unit' + (!e.alive ? ' dead' : '');
-    if (e.isBoss) div.style.borderColor = 'var(--purple)';
-    div.innerHTML = `
-      <div class="battle-unit-name">${e.icon} ${e.name}${e.isBoss ? ' <span style="font-size:0.8rem;color:var(--purple);font-family:\'Cinzel\',serif;">[BOSS]</span>' : ''}${e.airOnly ? ' <span style="font-size:0.8rem;color:var(--ice);">[air]</span>' : ''}${e.lifesteal ? ' <span style="font-size:0.8rem;color:var(--green);">[lifesteal]</span>' : ''} ${!e.alive ? '<span style="color:var(--parchment-dim);font-size:0.8rem;">[DEFEATED]</span>' : ''}</div>
-      <div style="background:var(--stone-mid);border-radius:4px;height:8px;margin-top:8px;">
-        <div style="width:${pct}%;height:8px;border-radius:4px;background:${barColor};transition:width 0.3s;"></div>
-      </div>
-      <div style="font-size:0.85rem;font-weight:600;color:var(--parchment-dim);margin-top:4px;">${e.hp}/${e.maxHp} HP</div>
-    `;
-    enemiesEl.appendChild(div);
-  });
+  battleLog(state.wave>10?siegeBrief().replace(/<[^>]*>/g,''): 'The gates are sealed. Hover over a fighter to inspect health and attack timing.', 'info');
 }
 
 function battleLog(msg, cls) {
+  if (battleSkipped && !battleState.done) return;
   const wrap = document.getElementById('battleLog');
   const entry = document.createElement('div');
   entry.className = 'log-entry' + (cls ? ' ' + cls : '');
@@ -1639,8 +1998,8 @@ function showFinalVictory() {
   const btns = document.getElementById('resultButtons');
   title.textContent = 'The Bastion Holds';
   title.className = 'result-title win';
-  msgEl.textContent = 'Ten nights of darkness endured. The Lich unmade. The demon exorcised. Waves and waves of horror repelled. The horde retreats into shadow, and the Bastion stands — battered, bloodied, but unbroken.\n\nYou have won.';
-  btns.innerHTML = '<button class="result-btn" onclick="document.getElementById(\'resultOverlay\').classList.remove(\'active\'); newGame();">Play Again</button>';
+  msgEl.textContent='The Pale Root falls. For the first time in thirty nights the watch breathes clean air.';
+  btns.innerHTML='<button class="result-btn" onclick="location.reload()">Return to title</button>';
   overlay.classList.add('active');
 }
 
@@ -1660,9 +2019,33 @@ function clearLog() { document.getElementById('logPanel').innerHTML = ''; }
 // ═══════════════════════════════════════════
 // BOOT
 // ═══════════════════════════════════════════
-document.addEventListener('keydown', e => {
-  if (e.key === 'Enter') e.preventDefault();
-});
+const mireKey='lastBastion.mire.v1';
+function enterMire(){
+  if(best<20)return;
+  startGame();
+  $('charOverlay').classList.remove('active');
+  let saved;
+  try {saved=JSON.parse(localStorage.getItem(mireKey))} catch {}
+  if(saved?.wave===21 && saved.troops?.length)state=saved;
+  else {
+    Object.assign(state,{wave:21,day:21,garrisonLevel:5,maxTroops:9,gold:16,focus:null});
+    state.troops=['giant','swordsman','archer','mage','tiger','medic','swordsman','archer'].map(k=>{
+      const t=makeTroop(k); t.level=2; rebuildStats(t); t.hp=t.maxHp; return t;
+    });
+  }
+  log(saved?'Your garrison returns to the mire.':'Veteran campaign · A fresh garrison awaits your orders.','info');
+  renderAll();
+}
+if(best>=20)document.querySelector('.intro-box').insertAdjacentHTML('beforeend','<br><button class="result-btn" onclick="enterMire()">The Acid Mire · Night 21</button>');
+
+function syncFocus() {
+  const panels = [...document.querySelectorAll('.intro-overlay,.char-overlay,.battle-overlay,.result-overlay,#modal,.wrapper')];
+  const active = panels.find(p=>p.classList.contains('active') || p.id==='introOverlay' && !p.style.opacity || p.id==='modal' && p.style.display==='flex') || document.querySelector('.wrapper');
+  panels.forEach(p=>p.inert=p!==active);
+}
+const observer = new MutationObserver(syncFocus);
+document.querySelectorAll('.intro-overlay,.char-overlay,.battle-overlay,.result-overlay,#modal').forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['class','style']}));
+syncFocus();
 
 function startGame() {
   document.getElementById('introOverlay').style.opacity = '0';
